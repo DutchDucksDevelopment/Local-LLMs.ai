@@ -17,6 +17,8 @@ if (localStorage.getItem("modelId")) {
 	modeldropdown.value = localStorage.getItem("modelId")
 }
 
+outputtext.style.color = "white"
+console.log("debug")
 
 button.disabled = true;
 console.log(prebuiltAppConfig.model_list.map((model) => model.model_id));
@@ -49,6 +51,7 @@ loadbutton.addEventListener("click", async () => {
 		button.addEventListener("click", async () => {
 			button.disabled = true;
 			outputtext.style.display = "flex";
+			outputtext.style.color = "white"
 			outputtext.textContent = "Generating…";
 
 			try {
@@ -61,6 +64,7 @@ loadbutton.addEventListener("click", async () => {
 			);
 			output.insertAdjacentHTML("beforeend", replytext);
 			outputtext.style.display = "none";
+			outputtext.style.color = "white"
 			} catch (error) {
 				outputtext.textContent = `Error: ${error.message}`;
 			} finally {
@@ -72,3 +76,4 @@ loadbutton.addEventListener("click", async () => {
 		output.textContent = `Model failed to load: ${error.message}`;
 	}
 })
+outputtext.style.color = "#fff"
