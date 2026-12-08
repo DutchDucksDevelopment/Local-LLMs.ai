@@ -1,57 +1,302 @@
+:root {
+    --bg: #0a0e14;
+    --window: #11151c;
+    --accent: #4ade80;
+    --blue: #57c7ff;
+    --purple: #c792ea;
+    --yellow: #ffcb6b;
+    --text: #d6deeb;
+    --muted: #6b7a90;
+    --bar: #2f2f2f;
+    --ubuntu-orange: #e95420;
+    --radius: 10px;
+    --font: "Cascadia Code", "JetBrains Mono", "Fira Code", "SF Mono", Consolas, "Courier New", monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-  background-image: url('./img/bg.png');
-  color: #000;
-  min-height: 100vh;
-  margin: 0;
-  display: flex;
-  justify-content: center; /* horizontal */
-  align-items: center; 
-  flex-direction: column;
-  font-family: Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font);
+    background:
+        radial-gradient(circle at 20% 20%, rgba(74, 222, 128, 0.07), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(87, 199, 255, 0.07), transparent 40%),
+        var(--bg);
+    color: var(--text);
+    padding: 1.5rem;
 }
 
-#prompt {
-  background: #1A1A1A;
-  color: #fff;
-  border: 0px;
+body:has(.terminal.is-fullscreen) {
+    padding: 0;
 }
 
-#send {
-  margin-left: 5px;
-  padding-bottom: 5.5px;
-  background: #1A1A1A;
-  color: #fff;
-  border: 0px;
+.terminal {
+    background: var(--window);
+    border: 1px solid #232b3b;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 720px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.terminal.is-fullscreen {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    height: 100vh;
+    border-radius: 0;
+}
+
+.terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bar);
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid rgba(233, 84, 32, 0.3);
+}
+
+.logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.terminal-title {
+    flex: 1;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.window-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex-shrink: 0;
+}
+
+.btn {
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.btn:hover {
+    color: var(--text);
+}
+
+.btn.close:hover {
+    color: var(--ubuntu-orange);
+}
+
+.terminal-body {
+    padding: 1.5rem 1.75rem 2rem;
+}
+
+.prompt {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0.75rem 0 0.4rem;
+}
+
+.user { color: var(--accent); }
+.path { color: var(--blue); }
+
+#modelselector {
+    margin: 0.25rem 0 1rem;
 }
 
 #modeldropdown {
-  background: #1A1A1A;
-  color: #fff;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--text);
+    border: 1px solid #232b3b;
+    border-radius: 6px;
+    padding: 0.5rem 0.6rem;
+    max-width: 100%;
 }
 
 #load {
-  padding: 10px;
-  border: 0px;
-  background: #1A1A1A;
-  color: #fff;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    background: rgba(74, 222, 128, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    transition: background 0.15s;
 }
 
-#modelselector {
-  border: 0px;
-  padding: 10px;
-  padding-left: 0px;
+#load:hover {
+    background: rgba(74, 222, 128, 0.25);
+}
+
+#load:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#sendbar {
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin: 0.25rem 0 1rem;
+}
+
+#prompt {
+    flex: 1;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--text);
+    border: none;
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 0.6rem 0.8rem;
+    resize: none;
+    outline: none;
+    overflow: hidden;
+    min-height: 2.6em;
+}
+
+#prompt::placeholder {
+    color: var(--muted);
+}
+
+#send {
+    font-family: var(--font);
+    background: rgba(74, 222, 128, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    border-radius: 6px;
+    padding: 0 0.9rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+#send:hover:not(:disabled) {
+    background: rgba(74, 222, 128, 0.25);
+}
+
+#send:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 #sendicon {
-  position: relative;
-  bottom: 0;
-  left: 0;
+    vertical-align: middle;
 }
 
 #output {
-  padding: 10px;
+    margin: 0.25rem 0;
 }
 
 #outputtext {
-  overflow-wrap: anywhere;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: var(--text);
+}
+
+#model-progress {
+    width: 100%;
+    height: 8px;
+    margin: 0.5rem 0;
+    border: none;
+    border-radius: 4px;
+    overflow: hidden;
+    accent-color: var(--accent);
+}
+
+#output p,
+#output ul,
+#output ol,
+#output blockquote {
+    font-family: var(--font);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text);
+    margin: 0.5rem 0;
+}
+
+#output h1,
+#output h2,
+#output h3 {
+    font-family: var(--font);
+    color: var(--blue);
+    margin: 0.75rem 0 0.25rem;
+}
+
+#output code {
+    font-family: var(--font);
+    font-size: 0.9em;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+    color: var(--yellow);
+}
+
+#output pre {
+    font-family: var(--font);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    background: rgba(0, 0, 0, 0.35);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    margin: 0.5rem 0;
+    overflow-x: auto;
+}
+
+#output pre code {
+    background: transparent;
+    padding: 0;
+    color: var(--text);
+}
+
+#output a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+#output a:hover {
+    background: var(--text);
+    color: var(--window);
+    text-decoration: none;
+}
+
+#output blockquote {
+    border-left: 3px solid var(--muted);
+    padding-left: 0.8rem;
+    color: var(--muted);
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@media (max-width: 480px) {
+    .terminal-body {
+        padding: 1.25rem 1rem 1.5rem;
+    }
 }
